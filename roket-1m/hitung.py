@@ -36,7 +36,7 @@ def thrust(t):
             return (a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])) * 16.8 / IMP
     return 0
 
-def fly(m0, cd, rod=1.1, dt=1e-4):
+def fly(m0, cd, rod=0.7, dt=1e-4):  # pemandu atas lepas dari batang 1,2 m setelah ±0,7 m
     y = v = t = vmax = vrod = 0
     area = math.pi * (D / 2000) ** 2
     while v >= 0:

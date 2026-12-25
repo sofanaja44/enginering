@@ -7,7 +7,7 @@ ROOT, TIP, SPAN, SWEEP, N = 80, 40, 45, 40, 3
 XF = L - ROOT
 # (nama, massa, posisi CG)
 PARTS = [("Hidung", 25, 95), ("Tabung badan", 92, 575), ("Parasut", 20, 230),
-         ("Tali kejut", 8, 290), ("Dudukan motor", 18, 950),
+         ("Tali kejut", 8, 225), ("Kapas", 9, 332), ("Dudukan motor", 18, 950),
          ("Sirip", 5, 968), ("Lem, cat, pemandu", 12, 750)]
 MOTOR = ("Motor D12", 43, 971)
 
@@ -36,7 +36,7 @@ def thrust(t):
             return (a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0])) * 16.8 / IMP
     return 0
 
-def fly(m0, cd, rod=0.7, dt=1e-4):  # pemandu atas lepas dari batang 1,2 m setelah ±0,7 m
+def fly(m0, cd, rod=0.9, dt=1e-4):  # pemandu atas lepas dari batang 1,2 m setelah ±0,9 m
     y = v = t = vmax = vrod = 0
     area = math.pi * (D / 2000) ** 2
     while v >= 0:

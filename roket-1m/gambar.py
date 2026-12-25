@@ -32,8 +32,8 @@ rect(X(NOSE), Y - R, (L - NOSE) * S, 2 * R, "#eef3f7")
 rect(X(NOSE), Y - R + 4, 45 * S, 2 * R - 8, "#f0b9a0", 'stroke-dasharray="5 4"')
 # parasut, sumbat pelindung, tali
 rect(X(205), Y - 24, 80 * S, 48, "#f6d878", 'rx="16"')
-rect(X(300), Y - 30, 35 * S, 60, "#d8dee5", 'rx="8"')
-o.append(f'<path d="M{X(195)} {Y+28} H{X(345)} L{X(380)} {Y+R-1}" fill="none" stroke="#b0402a" stroke-width="2"/>')
+rect(X(290), Y - 30, 85 * S, 60, "#d8dee5", 'rx="8"')
+o.append(f'<path d="M{X(195)} {Y+28} H{X(212)} L{X(222)} {Y+R-1}" fill="none" stroke="#b0402a" stroke-width="2"/>')
 # dudukan motor
 def mount(px, y, s):
     r = D/2*s; h = 12.75*s
@@ -46,14 +46,15 @@ mount(X, Y, S)
 xf = L - ROOT
 def fin(px, y, s, d): return [(px, y), (px + SWEEP*s, y + d*SPAN*s), (px + (SWEEP+TIP)*s, y + d*SPAN*s), (px + ROOT*s, y)]
 poly(fin(X(xf), Y - R, S, -1), "#8fb4d0"); 
-for v in (500, 900): rect(X(v), Y + R, 40*S, 8, "#fff")
+rect(X(205), Y + R - 5, 40*S, 4, "#b0402a")
+for v in (710, 900): rect(X(v), Y + R, 40*S, 8, "#fff")
 line(X(-15), Y, X(1025), Y, .8, "#68788a", 'stroke-dasharray="18 5 4 5"')
 # CG & CP
 for v, n, col in ((x, "CG", "#1a6b3c"), (c, "CP", "#a02818")):
     line(X(v), Y - R - 30, X(v), Y + R + 12, 2, col); text(X(v), Y - R - 38, f"{n} {v:.0f}", 16, ex=f'fill="{col}" font-weight="700"')
-for n, px, py, bx in ((1, 90, Y-14, 90), (2, 440, Y-R+2, 440), (3, 240, Y-14, 215), (4, 317, Y-20, 317)): balloon(n, X(px), py, X(bx), Y - R - 48)
+for n, px, py, bx in ((1, 90, Y-14, 90), (2, 440, Y-R+2, 440), (3, 240, Y-14, 215), (4, 332, Y-20, 332)): balloon(n, X(px), py, X(bx), Y - R - 48)
 balloon(5, X(xf + 45), Y - R - 30, X(890), Y - R - 78)
-balloon(6, X(520), Y + R + 5, X(550), Y + R + 34)
+balloon(6, X(738), Y + R + 5, X(775), Y + R + 34)
 yb = Y + R
 dimh(X(0), X(NOSE), yb + 62, NOSE, yb + 14); dimh(X(NOSE), X(L), yb + 62, L - NOSE, yb + 14)
 dimh(X(0), X(L), yb + 98, "1000", yb + 60)
@@ -88,7 +89,7 @@ text(800, by + 82, "Lubang cincin Ø25,5, luar Ø48. Kait menahan motor dari bel
 # tabel
 ty = 860
 head(60, ty, "Daftar bagian")
-rows = ["1  Hidung ogive, plastik ringan atau balsa", "2  Tabung karton Ø luar 50, dalam 48", "3  Parasut nilon atau plastik Ø450", "4  Kapas tahan api, pelindung parasut", "5  Sirip balsa 3 mm", "6  Pemandu Ø dalam 6, panjang 40 (2 buah)", "7  Motor pabrikan D12-3 atau D12-5", "8  Tabung motor Ø dalam 24,5", "9  Cincin penahan dorong, lubang Ø16", "10  Cincin penengah tripleks 5 mm (2 buah)"]
+rows = ["1  Hidung ogive, plastik ringan atau balsa", "2  Tabung karton Ø luar 50, dalam 48", "3  Parasut Ø450 dan tali kejut Kevlar", "4  Kapas tahan api, tebal 85", "5  Sirip balsa 3 mm", "6  Pemandu Ø dalam 6, panjang 40 (2 buah)", "7  Motor pabrikan D12-3 atau D12-5", "8  Tabung motor Ø dalam 24,5", "9  Cincin penahan dorong, lubang Ø16", "10  Cincin penengah tripleks 5 mm (2 buah)"]
 for i, r in enumerate(rows): text(60 + 370 * (i // 5), ty + 32 + 27 * (i % 5), r, 16, "start")
 head(850, ty, "Hasil hitungan")
 h = fly(m, .75)

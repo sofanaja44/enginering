@@ -7,7 +7,7 @@ ROOT, TIP, SPAN, SWEEP, N = 80, 40, 45, 40, 3
 XF = L - ROOT
 # (nama, massa, posisi CG)
 PARTS = [("Hidung", 25, 95), ("Tabung badan", 92, 575), ("Parasut", 20, 230),
-         ("Tali kejut", 8, 225), ("Kapas", 9, 332), ("Dudukan motor", 18, 950),
+         ("Tali kejut", 5, 225), ("Pita hidung", 3, 151), ("Kapas", 9, 332), ("Dudukan motor", 18, 950),
          ("Sirip", 5, 968), ("Lem, cat, pemandu", 12, 750)]
 MOTOR = ("Motor D12", 43, 971)
 

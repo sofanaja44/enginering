@@ -30,10 +30,12 @@ top = [(v, math.sqrt(rho**2 - (NOSE - v)**2) + D/2 - rho) for v in range(0, NOSE
 poly([(X(v), Y - r*S) for v, r in top] + [(X(v), Y + r*S) for v, r in reversed(top)], "#f0b9a0")
 rect(X(NOSE), Y - R, (L - NOSE) * S, 2 * R, "#eef3f7")
 rect(X(NOSE), Y - R + 4, 45 * S, 2 * R - 8, "#f0b9a0", 'stroke-dasharray="5 4"')
+# pita tergulung di rongga hidung
+rect(X(114), Y - 28, 75 * S, 19, "#f2904c", 'rx="4"')
 # parasut, sumbat pelindung, tali
 rect(X(205), Y - 24, 80 * S, 48, "#f6d878", 'rx="16"')
 rect(X(290), Y - 30, 85 * S, 60, "#d8dee5", 'rx="8"')
-o.append(f'<path d="M{X(195)} {Y+28} H{X(212)} L{X(222)} {Y+R-1}" fill="none" stroke="#b0402a" stroke-width="2"/>')
+o.append(f'<path d="M{X(222)} {Y+R-3} L{X(214)} {Y+16}" fill="none" stroke="#b0402a" stroke-width="2"/>')
 # dudukan motor
 def mount(px, y, s):
     r = D/2*s; h = 12.75*s
@@ -89,7 +91,7 @@ text(800, by + 82, "Lubang cincin Ø25,5, luar Ø48. Kait menahan motor dari bel
 # tabel
 ty = 860
 head(60, ty, "Daftar bagian")
-rows = ["1  Hidung ogive, plastik ringan atau balsa", "2  Tabung karton Ø luar 50, dalam 48", "3  Parasut Ø450 dan tali kejut Kevlar", "4  Kapas tahan api, tebal 85", "5  Sirip balsa 3 mm", "6  Pemandu Ø dalam 6, panjang 40 (2 buah)", "7  Motor pabrikan D12-3 atau D12-5", "8  Tabung motor Ø dalam 24,5", "9  Cincin penahan dorong, lubang Ø16", "10  Cincin penengah tripleks 5 mm (2 buah)"]
+rows = ["1  Hidung ogive + pita krep 75 × 750", "2  Tabung karton Ø luar 50, dalam 48", "3  Parasut Ø450, tali Kevlar ke badan", "4  Kapas tahan api, tebal 85", "5  Sirip balsa 3 mm", "6  Pemandu Ø dalam 6, panjang 40 (2 buah)", "7  Motor pabrikan D12-3 atau D12-5", "8  Tabung motor Ø dalam 24,5", "9  Cincin penahan dorong, lubang Ø16", "10  Cincin penengah tripleks 5 mm (2 buah)"]
 for i, r in enumerate(rows): text(60 + 370 * (i // 5), ty + 32 + 27 * (i % 5), r, 16, "start")
 head(850, ty, "Hasil hitungan")
 h = fly(m, .75)
